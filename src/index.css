@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sage: #789B78;
+  --color-sage-light: #EBF1EB;
+  --color-sage-dark: #5C7E5C;
+  --color-forest: #355E45;
+  --color-forest-dark: #284734;
+  --color-warm-white: #FAF9F4;
+  --color-surface: #FFFFFF;
+  --color-beige: #E8DCC5;
+  --color-beige-light: #F3ECE0;
+  --color-beige-dark: #D5C5A7;
+  --color-ink: #1F2D24;
+  --color-ink-muted: #526157;
+  --color-ink-subtle: #6E7D73;
+  --color-border-soft: #E5E0D5;
+  --color-status-expired: #B43C2E;
+  --color-status-expired-bg: #FBECEB;
+  --color-status-soon: #9A5B13;
+  --color-status-soon-bg: #FDF3E3;
+  --color-status-fresh: #2F6644;
+  --color-status-fresh-bg: #EBF4EE;
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-warm-white);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toastFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(0%);
+  }
+  50% {
+    transform: translateY(180px);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.animate-modal-up {
+  animation: modalSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-toast-in {
+  animation: toastFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-modal-up,
+  .animate-toast-in,
+  .animate-scan-sweep {
+    animation: none;
+  }
+}
+
+/* Subtle horizontal scrollbar hide for mobile category filters */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

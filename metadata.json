@@ -1,0 +1,6 @@
+{
+  "name": "DapurKu – Intelligent Food Inventory",
+  "description": "An interactive household food inventory prototype with expiry monitoring, simulated label scanning, allergy management, and smart recipe recommendations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
