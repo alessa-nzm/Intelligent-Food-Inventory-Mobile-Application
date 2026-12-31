@@ -20,7 +20,7 @@ export function AuthScreen({
   const [showPassword, setShowPassword] = useState(false);
 
   // Login fields
-  const [loginEmail, setLoginEmail] = useState('amina.rahman@example.com');
+  const [loginEmail, setLoginEmail] = useState('alessa.rahman@example.com');
   const [loginPassword, setLoginPassword] = useState('password123');
   const [loginError, setLoginError] = useState('');
 
@@ -227,7 +227,7 @@ export function AuthScreen({
               </button>
 
               <p className="text-center text-xs text-ink-subtle pt-1">
-                Demo account pre-filled: amina.rahman@example.com · password123
+                Demo account pre-filled: alessa.rahman@example.com · password123
               </p>
             </form>
           ) : (

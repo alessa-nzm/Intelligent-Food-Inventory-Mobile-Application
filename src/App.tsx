@@ -44,13 +44,35 @@ function readStorage<T>(key: string, fallback: T): T {
 }
 
 export default function App() {
-  const [accounts, setAccounts] = useState<UserAccount[]>(() =>
-    readStorage<UserAccount[]>(STORAGE_KEYS.accounts, [DEFAULT_DEMO_ACCOUNT])
-  );
+  const [accounts, setAccounts] = useState<UserAccount[]>(() => {
+    const stored = readStorage<UserAccount[]>(STORAGE_KEYS.accounts, [
+      DEFAULT_DEMO_ACCOUNT,
+    ]);
+    return stored.map((acc) => {
+      if (acc.id !== 'usr-amina') return acc;
+      return {
+        ...acc,
+        id: DEFAULT_DEMO_ACCOUNT.id,
+        fullName:
+          acc.fullName === 'Amina Rahman'
+            ? DEFAULT_DEMO_ACCOUNT.fullName
+            : acc.fullName,
+        email:
+          acc.email === 'amina.rahman@example.com'
+            ? DEFAULT_DEMO_ACCOUNT.email
+            : acc.email,
+        kitchenName:
+          acc.kitchenName === "Amina's Kitchen"
+            ? DEFAULT_DEMO_ACCOUNT.kitchenName
+            : acc.kitchenName,
+      };
+    });
+  });
   const [currentUserId, setCurrentUserId] = useState<string | null>(() => {
     try {
       const stored = window.localStorage.getItem(STORAGE_KEYS.currentUserId);
       if (stored === 'SIGNED_OUT') return null;
+      if (stored === 'usr-amina') return DEFAULT_DEMO_ACCOUNT.id;
       return stored || DEFAULT_DEMO_ACCOUNT.id;
     } catch {
       return DEFAULT_DEMO_ACCOUNT.id;

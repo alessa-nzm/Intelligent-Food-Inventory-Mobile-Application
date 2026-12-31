@@ -8,12 +8,12 @@ import {
 import { getOffsetDateString } from '../utils/dateUtils';
 
 export const DEFAULT_DEMO_ACCOUNT: UserAccount = {
-  id: 'usr-amina',
-  fullName: 'Amina Rahman',
-  email: 'amina.rahman@example.com',
+  id: 'usr-alessa',
+  fullName: 'Alessa Rahman',
+  email: 'alessa.rahman@example.com',
   phone: '+60 12-345 6789',
   password: 'password123',
-  kitchenName: "Amina's Kitchen",
+  kitchenName: "Alessa's Kitchen",
   joinedDate: '2026-09-14',
 };
 
