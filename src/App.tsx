@@ -49,16 +49,17 @@ export default function App() {
       DEFAULT_DEMO_ACCOUNT,
     ]);
     return stored.map((acc) => {
-      if (acc.id !== 'usr-amina') return acc;
+      if (acc.id !== 'usr-amina' && acc.id !== 'usr-alessa') return acc;
       return {
         ...acc,
         id: DEFAULT_DEMO_ACCOUNT.id,
         fullName:
-          acc.fullName === 'Amina Rahman'
+          acc.fullName === 'Amina Rahman' || acc.fullName === 'Alessa Rahman'
             ? DEFAULT_DEMO_ACCOUNT.fullName
             : acc.fullName,
         email:
-          acc.email === 'amina.rahman@example.com'
+          acc.email === 'amina.rahman@example.com' ||
+          acc.email === 'alessa.rahman@example.com'
             ? DEFAULT_DEMO_ACCOUNT.email
             : acc.email,
         kitchenName:
